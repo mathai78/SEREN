@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111d">
+<title>SEREN — CONV-02 Conversation Interface 0.2</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#0d1b2a;--line:#1b3549;--cyan:#66e2f2;--muted:#9bb0c2;--white:#eef8ff;--green:#8be0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 5%,#12344a 0,#07111d 48%,#050b12 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--white);min-height:100vh}
+main{width:min(850px,100%);margin:auto;padding:20px 15px 34px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px 16px}.brand{font-weight:750;letter-spacing:.22em}.sub{font-size:.66rem;color:var(--muted);letter-spacing:.12em;margin-top:4px}.status{font-size:.7rem;color:var(--green);border:1px solid #285b4b;padding:6px 9px;border-radius:30px}
+.hero{text-align:center;padding:20px 0 18px}.orbbox{height:145px;display:grid;place-items:center}.orb{width:105px;height:105px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#eaffff 0,#80efff 8%,#1b91b6 30%,#0a3a58 58%,#061827 76%);box-shadow:0 0 28px #37cce977,0 0 65px #1b9ec955,inset -12px -15px 25px #020b16;position:relative;transition:.25s}.orb:before,.orb:after{content:"";position:absolute;inset:-11px;border:1px solid #64e5f277;border-radius:50%;transform:rotateX(68deg) rotateZ(18deg)}.orb:after{inset:-18px;transform:rotateX(68deg) rotateZ(-35deg);border-color:#3caac866}.orb.listening{animation:pulse .8s infinite alternate}.orb.speaking{animation:pulse .45s infinite alternate;filter:brightness(1.3)}@keyframes pulse{to{transform:scale(1.1);box-shadow:0 0 45px #37cce9bb,0 0 90px #1b9ec977}}
+h1{font-size:1.55rem;font-weight:500;margin:0}.tag{font-size:.7rem;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-bottom:8px}.line{color:#b8ccdb;font-size:.86rem;margin:9px 0 0}
+.panel{background:linear-gradient(145deg,#102235ee,#091725f5);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}.panel h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 12px}.chat{height:min(43vh,390px);min-height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;font-size:.88rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:#12415a;border:1px solid #28617b}.seren{align-self:flex-start;background:#0b1b2a;border:1px solid #244157}.who{font-size:.62rem;letter-spacing:.1em;color:var(--cyan);display:block;margin-bottom:4px}.composer{display:flex;gap:7px;margin-top:11px}.composer input{flex:1;min-width:0;background:#071421;border:1px solid #28465d;border-radius:10px;padding:12px;color:var(--white);font:inherit}.btn{border:1px solid #32758a;background:#103247;color:var(--white);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer}.btn:disabled{opacity:.45}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.tools .btn{font-size:.78rem}.hint{font-size:.72rem;color:var(--muted);line-height:1.5;margin:10px 0 0}.notice{margin-top:12px;border-left:2px solid #d7a95d;padding:10px 11px;background:#241d13;color:#e8d7b6;font-size:.73rem;line-height:1.5}.foot{text-align:center;color:#61798c;font-size:.67rem;margin-top:17px}
+@media(max-width:520px){main{padding:14px 11px 25px}.status{font-size:.62rem}.composer{flex-wrap:wrap}.composer input{flex-basis:100%}.composer .btn{flex:1}.bubble{max-width:94%}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">SEREN</div><div class="sub">SOPHISTICATED EXECUTIVE REASONING EMPATHY NETWORK</div></div><div class="status" id="status">● READY</div></header>
+<section class="hero"><div class="orbbox"><div class="orb" id="orb"></div></div><div class="tag">Conversation interface · CONV-02 · v0.2</div><h1>Good to have you back, Romeo.</h1><p class="line" id="subtitle">Conversation systems standing by.</p></section>
+<section class="panel"><h2>Conversation <span id="sessionMeta" style="float:right;color:var(--muted);font-weight:400;letter-spacing:0">SESSION 01 · 0 MESSAGES</span></h2><div class="chat" id="chat" aria-live="polite"><div class="bubble seren"><span class="who">SEREN</span>Hello, Romeo. I'm ready for your instructions. My conversational AI connection is not configured yet, but you can test the interface and spoken voice here.</div></div>
+<div class="composer"><input id="message" placeholder="Speak or type a message…" autocomplete="off" aria-label="Message"><button class="btn" id="send">Send</button></div>
+<div class="tools"><button class="btn" id="listen">◉ Voice input</button><button class="btn" id="speak">♫ Test voice</button><button class="btn" id="stop">■ Stop voice</button><button class="btn" id="clear">End session</button></div>
+<p class="hint" id="hint">Voice input requires browser speech-recognition support, microphone permission and a compatible connection. Text-to-speech is tested separately.</p>
+</section>
+<div class="notice"><b>Prototype boundary:</b> CONV-02 v0.2 records messages in the active page session and displays a session message count. It does not save history after refresh or closing the page. No AI reasoning backend, account sync, speaker verification or device-control permissions are connected. No API key is stored here.</div>
+<div class="foot">OWNER AUTHORITY · INDEPENDENT REASONING · ACCOUNTABLE EXECUTION</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), chat=$('chat'), input=$('message'), orb=$('orb'), status=$('status'), hint=$('hint');
+let sessionNumber=1;let messageCount=0;const sessionStarted=new Date();
+function updateSession(){ $('sessionMeta').textContent='SESSION '+String(sessionNumber).padStart(2,'0')+' · '+messageCount+' MESSAGES'; }
+function bubble(who,text,cls){const d=document.createElement('div');d.className='bubble '+cls;const label=document.createElement('span');label.className='who';label.textContent=who;const body=document.createElement('span');body.textContent=text;d.append(label,body);chat.append(d);chat.scrollTop=chat.scrollHeight}
+function send(){const t=input.value.trim();if(!t)return;bubble('ROMEO',t,'user');messageCount++;bubble('SEREN · INTERFACE','Message received. The AI reasoning service is not connected in this prototype, so this interface cannot generate an intelligent response yet.','seren');messageCount++;updateSession();input.value=''}
+$('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function speak(text){if(!('speechSynthesis'in window)){hint.textContent='Text-to-speech is not supported in this browser.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.94;u.pitch=.88;u.onstart=()=>{orb.className='orb speaking';status.textContent='● SPEAKING'};u.onend=()=>{orb.className='orb';status.textContent='● READY'};u.onerror=()=>{orb.className='orb';status.textContent='● READY';hint.textContent='Voice playback could not start. Check your phone volume and browser settings.'};speechSynthesis.speak(u)}
+$('speak').onclick=()=>speak('Systems online. Good to have you back, Romeo. I am SEREN.');$('stop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();orb.className='orb';status.textContent='● READY'};
+$('clear').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();chat.innerHTML='';sessionNumber++;messageCount=0;updateSession();bubble('SEREN · INTERFACE','A new session has started. The previous session is no longer available in this page.','seren')};
+updateSession();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognitionActive=false;
+const voiceButton=$('listen');
+function resetRecognition(){recognitionActive=false;voiceButton.disabled=false;voiceButton.textContent='◉ Voice input';orb.className='orb';if(status.textContent==='● LISTENING'||status.textContent==='● STARTING')status.textContent='● READY'}
+function voiceHelp(code){const messages={
+ 'not-allowed':'Microphone access was denied. Allow microphone access for the browser, then reload this page.',
+ 'service-not-allowed':'The browser speech service is blocked or unavailable. Try Chrome with an internet connection.',
+ 'audio-capture':'No usable microphone was found. Check Android microphone access and app permissions.',
+ 'network':'The browser speech service could not connect. Check your internet connection and try again.',
+ 'no-speech':'No speech was detected. Tap Voice input and speak after the listening indicator appears.',
+ 'aborted':'Voice recognition was stopped before a result was returned.',
+ 'language-not-supported':'The selected recognition language is not supported by this browser.'
+ };
+ hint.textContent=messages[code]||('Voice recognition failed ('+(code||'unknown error')+'). Check microphone permission, browser support and connection.');
+}
+if(!SR){voiceButton.disabled=true;hint.textContent='This browser does not expose speech recognition. Typed messages and the separate Test voice feature may still work. Try a current version of Chrome.'}
+else{
+ const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;
+ r.onstart=()=>{recognitionActive=true;voiceButton.disabled=true;voiceButton.textContent='Listening…';orb.className='orb listening';status.textContent='● LISTENING';hint.textContent='Listening. Speak now.'};
+ r.onend=()=>{resetRecognition()};
+ r.onerror=e=>{voiceHelp(e.error);resetRecognition()};
+ r.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript;if(spoken){input.value=spoken;send();hint.textContent='Voice input captured successfully.'}};
+ voiceButton.onclick=()=>{
+  if(recognitionActive)return;
+  if(!window.isSecureContext){hint.textContent='This page is not running in a secure browser context. Speech recognition may be blocked when opened directly from Downloads. Test from an HTTPS-hosted page in Chrome.'}
+  recognitionActive=true;voiceButton.disabled=true;voiceButton.textContent='Starting…';status.textContent='● STARTING';
+  try{r.start()}catch(e){resetRecognition();voiceHelp(e.name==='InvalidStateError'?'aborted':e.name);if(e.name==='InvalidStateError')hint.textContent='Recognition is already active or still stopping. Wait a moment, then try once.'}
+ };
+}
+</script></body></html>
